@@ -1,0 +1,336 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=28mm,vmargin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem*{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{A 9/10 minimum degree bound for fractional clique decompositions of balanced quadripartite graphs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks,pdfauthor={Qingyong Liu},pdftitle={A 9/10 minimum degree bound for fractional clique decompositions of balanced quadripartite graphs}]{hyperref}
+\author{Qingyong Liu\\[2pt]\small\href{https://orcid.org/0009-0005-9968-512X}{ORCID 0009-0005-9968-512X}}
+\date{\small Preprint v1.0.0 \quad 28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that a balanced quadripartite graph with $n$ vertices per part
+admits a fractional $K_4$-decomposition if every vertex has the same degree
+into each of the other three parts and this degree is at least $9n/10$.
+We contract a minimum-cost coupling of two parts, solve a weighted
+tripartite problem and combine the estimates over all six choices of the pair.
+\end{abstract}
+A fractional transversal $K_4$-decomposition assigns nonnegative weights
+to transversal four-cliques so that the weights through every edge sum to one.
+Degrees are normalized by the size of one part.
+
+All measures are finite. Each vertex class initially carries uniform probability
+measure $dx$. Densities are with respect to the indicated product measures.
+All terminating decimals below are exact rational numbers.
+
+\begin{theorem} Let $G$ be balanced quadripartite. At each vertex $x$ suppose
+the degree into each of the other three classes is the same, of normalized
+size $b_x\ge .9$. Then $G$ admits a fractional transversal $K_4$-decomposition.\end{theorem}
+
+The proof uses a dual minimum cost coupling in one pair of classes. After
+contracting this pair, a weighted tripartite problem remains. We use the
+following three elementary facts.
+
+\begin{enumerate}
+\item If two probability spaces have a nonnegative capacity kernel $U$, there
+   is a density $0\le V\le U$ with all row and column sums $a$ exactly when
+   $\int_{X\times Y}U\ge a(x+y-1)$ for all subsets of masses $x,y$. This
+   is the source to sink cut criterion in the capacity network with
+   vertex demands $a$ times their masses.
+\item If in addition $U\le1$ and all row and column sums are at least
+   $t\ge1/2$, the criterion holds for $a=L(t)=(t+\sqrt{2t-1})/2$.
+   Indeed, for $x\le y$ the left hand side is at least $x(y+t-1)$.
+   Subtract $a(x+y-1)$ and minimize over $x\le y\le1$. At $y=1$
+   the difference is $x(t-a)$, and at $y=x$ it is the square
+   $(x-(1-t+2a)/2)^2$.
+\item For prescribed nonnegative edge marginals supported on a multipartite
+   graph, a nonnegative measure on transversal full cliques with those
+   edge marginals exists if every edge cost function $g$ with nonnegative
+   sum on each full clique has nonnegative integral against the marginals.
+   This is finite dimensional cone duality. For any one pair of classes
+   with prescribed vertex marginals, a cost-minimizing coupling $M$ on
+   allowed edges exists when the marginals are feasible. Transportation
+   duality gives $g_{xy}=P_{xy}+u_x+v_y$, with $P\ge0$ on allowed
+   edges and $P=0$ on the support of $M$. Applying this in all class
+   pairs gives the full clique cost in the form $\sum P-\sum s$, where
+   $s$ is minus the sum of the incident vertex potentials. The $s$ may
+   have either sign.
+
+\end{enumerate}
+\section{Parameters and contraction}
+
+Put
+\[
+ d=.9,\quad q=.1,\quad q_x=1-b_x,\quad
+ D=\int b_x\,dx,\quad H=D-d,\quad r=.78,\quad \gamma=.975D.
+\]
+The value $D$ is common to all four parts by edge counting. For any
+designated pair of classes take a coupling $M(dx,dy)$ supported on their
+edges with marginals $b_x\,dx,b_y\,dy$. The unit density on edges shows
+feasibility. Contract the pair to a class $A$ of elements $a=(x,y)$ with
+probability measure $M/D$. Write $m_a=\max(b_x,b_y)$. Denote the other
+two classes by $B,C$, each with probability measure $d\sigma(z)=b_z\,dz/D$.
+An edge $az$ is allowed if both $xz,yz$ are edges of $G$. The pair $BC$
+retains its original support.
+
+We will construct a triangle measure on $A,B,C$ of mass $r$ with all
+vertex marginal densities $r$ and pair densities satisfying
+\[
+ 0\le R_{Az}\le
+ U(a,z):={\bf1}_{az\ {\rm allowed}}\min\{1,\gamma/(m_a b_z)\},
+ \qquad
+ R_{BC}(z,w)=\frac{rD}{b_z b_w}{\bf1}_{zw\in G}.
+ \tag{1}
+\]
+The first bound applies to both $AB$ and $AC$. The displayed $BC$
+density already has every row and column sum $r$.
+
+\section{Obtaining the two regular densities incident to $A$}
+
+It suffices to check the capacity criterion for $U$ with $a=r$.
+We first record three lower bounds.
+
+\subsection{An integrated deficit estimate}
+
+For subsets $X\subset A,Y\subset B$ of probability masses $x,y$,
+\[
+ \int_{X\times Y}U\ \ge\ xy-q(x+y).                     \tag{2}
+\]
+Indeed, write $a=(i,j)$ and $z\in B$. The missing relation $iz\notin G$
+contributes at most
+\[
+ \frac1{2D}\left(
+ \int_X q_i b_i\,d(M/D)+\int_Y q_z b_z\,d\sigma(z)\right)
+\]
+to the lost mass. To see this, the original integral has integrand
+$b_z\,dM\,dz/D^2$ on the missing relation. Bound
+$b_z\le (b_i^2+b_z^2)/(2b_i)$, and use that projecting $dM/b_i$
+to the $i$ coordinate gives uniform probability measure. Sum the two
+estimates for $i,j$. Since $(1-b)b\le qd$ for $d\le b\le1$, the resulting
+upper bound is at most $q(x+y)$.
+
+There is sufficient slack in the same bound to pay for the cap in $U$.
+With $m=m_a,b=b_z$, the elementary inequality needed is
+\[
+ \left(1-\frac{\gamma}{mb}\right)_+
+ \le
+ \frac{qd-(1-m)m+2(qd-(1-b)b)}{2D}.
+\]
+For verification, multiply by $D$. The right side is at least
+$.4(m-.9)+.8(b-.9)$. The function $D-.975D^2/(mb)$ decreases for
+$D\ge.9$, so is at most $.9-.78975(3-m-b)$, using
+$1/(mb)\ge 3-m-b$. The claimed linear comparison holds at all four
+corners of $[.9,1]^2$. Integrating the slack on the product costs no
+more than its integrals on the respective coordinate sets, since their
+masses are at most one. This proves (2).
+
+\subsection{Degrees on the $A$ side}
+
+Every row of $U$ at $a\in A$ has sum at least $.782$. Put $m=m_a$ and
+$c=\gamma/m$. The set of allowed $z$ has uniform mass at least $m-q$.
+Before division by $D$ the row integral is the integral of $\min(b_z,c)$
+over that set. If $c<d$, the normalized row sum is at least
+$.975(1-q/m)>.782$. Otherwise put $h=(\min(c,1)-d)/q$. The chord bound
+$\min(b_z,c)\ge d+h(b_z-d)$ gives the lower bound
+\[
+ d(m-q)+h\big(H-q(1+q-m)\big)_+
+\]
+before division by $D$. This is increasing in $m$ where $c\ge d$.
+On the only nontrivial piece, where $d<c<1$ and the positive part
+is active, its derivative equals
+$c-c(H-q(1+q-m))/(qm)>0$, since $H\le q$.
+At $m=d$ the bound is at least $.72$ if $H\le.02$, and at least
+$.72+.95(H-.02)$ if $H\ge.02$, because then $h\ge.95$.
+Both estimates are at least $.782D$ on their respective ranges.
+
+\subsection{Degrees on the $B$ side}
+
+Every column has sum at least $.78$, and the average column sum on
+any subset of probability mass at least $.78$ is at least $.782$.
+For $z\in B$ put $u=q_z$, $b=b_z$, $c=\gamma/b$. If $c<d$, then
+$b>.975$ and the column sum is at least
+$.975(D-2u)/b\ge.82875$, as the mass excluded from $M$ is at most $2u$.
+
+Otherwise put $\theta=(1-c)_+/q$ and
+\[
+ E(z)=\int \left[
+   (1-d/b_i){\bf1}_{iz\notin G}+(1-d/b_j){\bf1}_{jz\notin G}
+ \right]dM(i,j).
+\]
+The marginal identities give
+$E(z)\le 2\min(H,qu)$ and $\int E(z)\,d\sigma(z)\le 2qH/D$.
+The missing mass before division by $D$ is at most $2du+E(z)$.
+On the remaining set the loss to the cap is bounded by
+$\theta(2H-E(z))$, using
+$(1-c/m)_+\le\theta(1-d/m)$ and
+$1-d/m\le(1-d/b_i)+(1-d/b_j)$. Thus the total deficit before
+division by $D$ is at most
+\[
+ 2du+2\theta H+(1-\theta)E(z).                         \tag{3}
+\]
+Upon replacing $E(z)$ by $2\min(H,qu)$ the bound is increasing in $u$.
+Indeed, if $H\ge qu$ and $0<\theta<1$, its derivative is
+$2c[1-(H-qu)/(q(1-u))]\ge0$. On the other pieces this is immediate.
+At $u=q$ the bound is $.18+2H$ for $H\le.01$ and
+$.2+(.5-65H/3)_+(H-.01)$ for $H\ge.01$. Both expressions are
+at most $.22D$. In the quadratic case the difference is
+$.003-(149/300)H+(65/3)H^2>0$.
+
+For $D>.925$ the same estimate gives the stronger deficit bound
+$.2<.218D$. For $D\le.925$, the first two terms of (3) increase
+with $u$, since $H\le.025$ and $b\ge.9$. They are at most
+$.18+.5H$. This bound for the deficit excluding $E(z)$ also suffices
+for the earlier case $c<d$. On a subset of probability mass at least
+$.78$, the average of $E(z)$ is at most $2qH/(.78D)$. Hence the
+average deficit before division by $D$ is at most
+$.18+.785H<.218D$, as asserted.
+
+\subsection{The cut criterion}
+
+Order the set masses as $x\le y$, interchanging the two sides if needed.
+If $x\le r$, the row or column bound $r$ gives
+$\int U\ge x(y+r-1)\ge r(x+y-1)$ on the rectangle.
+If $x\ge r$ and $y-x\le.149$, inequality (2) suffices, since
+\[
+ xy-q(x+y)-r(x+y-1)
+ =((x+y)/2-r-q)^2+r-(r+q)^2-(y-x)^2/4\ge0.
+\]
+Here $r-(r+q)^2=.0056$. Finally, if $x\ge r$ and $y-x>.149$,
+the stronger average degree bound gives a surplus at least
+$.002x-(1-y)(x-r)\ge.00156-(.851-r)^2/4>0$.
+This proves the cut criterion and yields the two densities $R_{AB},R_{AC}$
+of row and column sums $r$ with the bounds (1).
+
+\section{A weighted link estimate}
+
+We prove the additional cut estimate needed to join these three pair
+densities into a triangle measure. Let $X_0,Y_0$ be probability spaces.
+Suppose $P$ is a density between them in $[0,1]$ with every row and
+column sum $r=.78$. Let $b$ on $X_0$ and $c$ on $Y_0$ lie in $[d,1]$,
+where $d=.9$, with $\int1/b=\int1/c=1/D$. Suppose $S$ has all row
+and column sums $d$ and $0\le S\le dD/(bc)$. Then $PS$ supports a
+density with all row and column sums $\ell=.64$.
+
+Write $e=1-d/D\in[0,.1]$, $\tau=1/(1-e)$, $f=1-d/b$, $g=1-d/c$.
+Thus $S\le\tau(1-f)(1-g)$ and both $f,g$ have mean $e$.
+On a rectangle $X\times Y$ write the masses as $x\le y$, and let
+$F=\int_X f$, $J=\int_Y g$. Denote the integral of $PS$ on this
+rectangle by $I$. Since the $S$-row sum is $d$ and the $(1-P)$-row
+sum is $1-r$, subtracting the loss outside $Y$ and the loss inside
+$Y$ separately gives
+\[
+ I\ge d x-\tau(x-F)(2-y-r-e+J),\qquad
+ I\ge d y-\tau(y-J)(2-x-r-e+F).                        \tag{4}
+\]
+In particular $I\ge x[d-\tau(1-r)]-\tau x(1-y)$.
+If $x\le.576$, this is at least $\ell(x+y-1)$, since
+$d-\tau(1-r)\ge.64$ and $\tau x\le.64$.
+
+For $x>.576$ set
+\[
+ s=(x+y)/2,\quad a=(y-x)/2,\quad m=(F+J)/2,\quad
+ n=(J-F)/2,\quad z=a-n .
+\]
+Then $0\le a<.212$, $|n|\le\min(m,e-m)\le e/2$, and $|z|\le.262$.
+Taking the maximum of the two bounds (4), by their average plus half
+their absolute difference, gives
+\[
+ \frac{I-\ell(x+y-1)}{\tau}
+ \ge C-z^2+\left|(.32-.1e)z-.9(1-e)n\right|,
+\]
+where, writing $A=2-s-r$,
+\[
+ C=(1-e)(s-.8)^2+e s(1-A)+m(A-s-e)+m^2 .
+\]
+Here $s^2-.32s-.64(2s-1)=(s-.8)^2$. Completing the square in $s$
+shows
+\[
+ C\ge .464e(1-e)-.0121 e^2-.38(1-e)m
+   \ge .074e+.342|n|.
+\]
+We verify the right hand side of the cut bound is nonnegative. Put
+$v=|z|$. If $zn\le0$, the absolute value is at least $.31v\ge v^2$.
+Otherwise $n,z>0$, so $v\le a<.212$. For $v\le.168$ use
+$C\ge.49|n|$ together with
+\[
+ .49|n|+\max(0,.31v-.9|n|)\ge(.49/.9)\,.31v\ge v^2.
+\]
+For $.168\le v\le.212$, the sum of $C$ and the absolute value is
+at least $.31v+.074e-.558|n|\ge.31v-.0205\ge v^2$, as is seen at
+the two endpoints. This proves the cut criterion and the link estimate.
+
+\section{The tripartite measure}
+
+Use the base probability measures of Section 1 and the three densities
+$R$ from (1) and Section 2, all of row and column sum $r$.
+We prove that they are the pair marginals of a triangle measure.
+For any triangle cost test as in Fact 3, take a minimum cost coupling
+of the base probability measures in each pair of classes, on the
+support of its density $R$. Feasibility follows by using $R/r$.
+Write the cost as $\sum P-\sum s$ on triangles with $P$ nonnegative
+and zero on these couplings.
+
+For a designated coupled pair $(i,j)$ with its coupling as base
+probability, insert the remaining vertex $k$ via the link capacity
+$\min(R_{ik},R_{jk})$.
+
+\begin{itemize}
+\item For $BC$ as designated pair, $R_{AB},R_{AC}\le1$, so the link
+  capacity has row and column sums at least $2r-1=.56$.
+  Fact 2 gives a regular insertion of mass $L(.56)$.
+\item For $AB$ as designated pair, use the spaces of the coupled pair
+  and the remaining vertex $C$. In Section 3 take $P=R_{AC}$ and
+  $S=(d/r)R_{BC}$. Their row and column conditions follow from the
+  coupling marginals. Here the two degree functions used in Section 3
+  are the original $b$ on the $B$ and $C$ coordinates, and their
+  reciprocal means are $1/D$. Because $R_{AC}\le1$ and
+  $R_{BC}\le rD/d^2<1$, the link capacity dominates
+  $R_{AC}R_{BC}=(r/d)PS$. Thus an insertion of mass $(r/d)\ell$
+  exists. The same reasoning applies to $AC$.
+
+\end{itemize}
+The three insertion masses sum to
+$L(.56)+2(r/d)\ell>1.5625>2r$. Scale them by a common factor to
+sum to $2r$. Each insertion has the same multiple of the base
+probability measure at each vertex class. Its designated edge has
+zero residual cost, and each of its other two projections is bounded
+by the corresponding $R$, by the link capacity. Integrate the
+nonnegative triangle cost and sum the three inequalities. Each $P$
+is charged at most twice against $R$, and the $s$ terms have total
+coefficient exactly $2r$. Fact 3 now gives the desired triangle
+measure with pair marginals $R$.
+
+\section{Returning to four parts}
+
+Take any quadripartite cost test in Fact 3. For each of the six pairs
+choose a minimum cost coupling $M$ with marginals $b_x\,dx,b_y\,dy$,
+and write the full cost as $\sum P-\sum s$ using these six couplings.
+Apply the contraction and triangle construction once for each designated
+pair. Expand its triangle measure back to transversal $K_4$'s and
+multiply it by $\alpha D/r$ where $\alpha=5/6$.
+
+Each of the resulting six measures has marginal $\alpha b_x\,dx$
+at each part. Its designated pair has $P=0$. Its opposite pair has
+density $\alpha$ on the original edges with respect to uniform product
+measure. For a pair sharing one endpoint with the designated pair,
+the joint measure on $(i,j,z)$ before projecting away $j$ is bounded by
+\[
+ \frac{\alpha D}{r}\frac{dM(i,j)}D\frac{b_z\,dz}D
+ \frac{\gamma}{m_a b_z}
+ =\frac{25}{24}\frac{dM(i,j)}{m_a}\,dz.
+\]
+The projection of $dM/m_a$ to $i$ is at most uniform measure, since
+$m_a\ge b_i$. Thus this edge is charged at density at most $25/24$.
+
+For each edge cost $P$, one of the six terms vanishes, one pays at
+most $5/6$ and four pay at most $25/24$ each. The sum of these bounds
+is $5$, precisely the coefficient $6\alpha$ at each $s$ against
+$b_x\,dx$. Therefore the nonnegative sum of the six cost integrals
+is bounded above by five times the target edge cost integral.
+This integral is nonnegative for every cost test, proving the theorem.
+
+\end{document}
