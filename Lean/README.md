@@ -26,3 +26,7 @@ python3 audit.py audit.log
 
 The graph-dependent construction of the corrections, including the
 weighted degree bounds and compatible insertions, is not yet verified.
+
+Bounds proves the scalar cap inequality in Section 2. Reduction converts
+incidence loads to a decomposition and states the remaining coupling
+hypothesis explicitly in decompose_of_repair.

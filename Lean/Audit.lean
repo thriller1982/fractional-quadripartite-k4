@@ -1,3 +1,5 @@
+module
+import Bounds
 import Reduction
 import Quadripartite
 import Link
@@ -21,3 +23,5 @@ import Repair
 
 #print axioms Quadripartite.decompose_of_load
 #print axioms Quadripartite.decompose_of_repair
+
+#print axioms Quadripartite.capSlack

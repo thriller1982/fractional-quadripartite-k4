@@ -1,4 +1,6 @@
-import Init
+module
+public import Init
+public section
 namespace Quadripartite
 open Std Lean.Grind
 variable {R : Type} [CommRing R] [LE R] [LT R] [LawfulOrderLT R]
