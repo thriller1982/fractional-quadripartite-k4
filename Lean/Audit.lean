@@ -10,7 +10,7 @@ import Blocks
 import Quad
 import Rotate
 import Six
-import Main
+public import Main
 import Insertion
 import Bounds
 import Reduction
@@ -100,3 +100,29 @@ import Repair
 #print axioms Quadripartite.tupleDecomposition
 #print axioms Quadripartite.nineTenths
 #print axioms Quadripartite.fractionalK4
+
+-- Check the paper's statement directly, using neighbour sets and
+-- a raw adjacency table, independently of the definitions in Target.
+namespace Quadripartite
+open Finset
+
+public theorem paperStatement (n : ℕ) (adj : Fin 4 → Fin n → Fin 4 → Fin n → Bool)
+    (symm : ∀ i x j y, adj i x j y = adj j y i x)
+    (within : ∀ i x y, adj i x i y = false)
+    (degrees : ∀ i x, ∃ d : ℕ, 9*n ≤ 10*d ∧ ∀ j, j ≠ i →
+      (univ.filter (fun y => adj i x j y = true)).card = d) :
+    ∃ w : (Fin 4 → Fin n) → ℝ, (∀ t, 0 ≤ w t) ∧
+      (∀ t, w t ≠ 0 → ∀ i j, i ≠ j → adj i (t i) j (t j) = true) ∧
+      ∀ i x j y, adj i x j y = true →
+        (∑ t : Fin 4 → Fin n, if t i = x ∧ t j = y then w t else 0) = 1 := by
+  apply fractionalK4 (Graph.mk adj symm within)
+  intro i x
+  obtain ⟨d,hd,h⟩ := degrees i x
+  refine ⟨d,hd,fun j hj => ?_⟩
+  change ((List.finRange n).filter (adj i x j)).length = d
+  have eq : ((List.finRange n).filter (adj i x j)).toFinset =
+      univ.filter (fun y => adj i x j y = true) := by ext; simp
+  rw [← List.toFinset_card_of_nodup ((List.nodup_finRange n).filter _),eq,h j hj]
+
+end Quadripartite
+#print axioms Quadripartite.paperStatement

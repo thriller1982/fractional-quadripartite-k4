@@ -12,6 +12,14 @@ If $d_x \ge 9n/10$ for every vertex, then $G$ admits a fractional $K_4$-decompos
 
 The bound holds for every part size. The exact threshold remains open in this paper.
 
+## Formal verification
+
+[![Lean verification](https://github.com/thriller1982/fractional-quadripartite-k4/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/thriller1982/fractional-quadripartite-k4/actions/workflows/lean.yml?query=branch%3Amain)
+
+[Lean 4.37.0 proof](Lean/Main.lean) · [Statement check](Lean/Audit.lean) · [Build instructions](Lean/README.md)
+
+The formal proof establishes the main theorem for every part size. The statement check counts neighbours as finite sets and requires nonnegative weights supported on transversal cliques, with total weight one through each edge. The proof uses compact convex separation in place of the paper’s dual potentials.
+
 ## Proof outline
 
 The proof contracts a minimum-cost coupling between two parts and solves a weighted triangle problem on the resulting three parts. Combining the six possible choices of the contracted pair balances the edge costs in the dual argument.

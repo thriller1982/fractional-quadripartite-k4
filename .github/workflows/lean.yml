@@ -1,7 +1,9 @@
-name: Lean proof components
+name: Lean verification
 on:
   push:
-    branches: [lean/verification]
+    branches: [main, lean/verification]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
