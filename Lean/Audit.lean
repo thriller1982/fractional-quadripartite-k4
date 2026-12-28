@@ -1,0 +1,23 @@
+import Reduction
+import Quadripartite
+import Link
+import Capacity
+import Separation
+import Repair
+
+#print axioms Quadripartite.capacityCut
+#print axioms Quadripartite.threeCosts
+#print axioms Quadripartite.sixCosts
+#print axioms Quadripartite.squareLower
+#print axioms Quadripartite.linkRemainder
+#print axioms Quadripartite.linkCombine
+#print axioms Quadripartite.largeLinkCut
+#print axioms Quadripartite.smallLinkCut
+#print axioms Quadripartite.transport
+#print axioms Quadripartite.attainable
+
+#print axioms Quadripartite.repair
+#print axioms Quadripartite.realize
+
+#print axioms Quadripartite.decompose_of_load
+#print axioms Quadripartite.decompose_of_repair
