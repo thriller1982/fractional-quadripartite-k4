@@ -2,6 +2,8 @@ module
 import Gluing
 import Marginals
 import Projection
+import Triangle
+import Density
 import Insertion
 import Bounds
 import Reduction
@@ -53,3 +55,13 @@ import Repair
 #print axioms Quadripartite.shareBounds
 #print axioms Quadripartite.margins_of_vertices
 #print axioms Quadripartite.six_of_vertex_masses
+
+#print axioms Quadripartite.triLoad
+#print axioms Quadripartite.triLines
+#print axioms Quadripartite.joinTriangle
+
+#print axioms Quadripartite.Regular.joint
+#print axioms Quadripartite.extension
+#print axioms Quadripartite.regularExtension
+#print axioms Quadripartite.weightedExtension
+#print axioms Quadripartite.triangleMeasure

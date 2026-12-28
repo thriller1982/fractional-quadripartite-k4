@@ -46,3 +46,7 @@ remaining pairs, and explicit rational shares for the three links.
 Marginals also derives the required edge sums and a uniform bound on
 individual clique weights from the prescribed vertex masses. The
 construction of those measures under the degree hypothesis remains open.
+
+Triangle and Density prove the tripartite measure theorem from Section 4.
+The proof combines three insertions by compact convex separation. The
+result triangleMeasure checks all three pair marginals simultaneously.
