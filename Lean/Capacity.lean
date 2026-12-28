@@ -8,7 +8,8 @@ import Mathlib.Tactic.FunProp
 
 open Finset
 namespace Quadripartite
-public noncomputable section
+@[expose] public section
+noncomputable section
 open Classical
 
 variable {X Y : Type} [Fintype X] [Fintype Y]
@@ -155,5 +156,6 @@ theorem transport (U : X → Y → ℝ) (r : X → ℝ) (c : Y → ℝ) (hu : 0 
     linarith [sum_le_sum (s := univ) (fun k _ => h1 k)]
 
 #print axioms transport
+end
 end
 end Quadripartite

@@ -7,7 +7,8 @@ import Mathlib.Tactic.Ring
 
 namespace Quadripartite
 open Finset
-public noncomputable section
+@[expose] public section
+noncomputable section
 variable {E : Type} [Fintype E]
 
 /-- Avoid the transportation potentials. T is the compact family of scaled
@@ -65,5 +66,6 @@ theorem realize {T : Type} [Fintype T] (A : T → E → ℝ) (U : T → ℝ)
     exact ⟨_,⟨w,hw,rfl⟩,p,hp,h⟩
 
 #print axioms realize
+end
 end
 end Quadripartite

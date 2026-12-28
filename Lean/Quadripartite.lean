@@ -1,6 +1,6 @@
 module
 public import Init
-public section
+@[expose] public section
 
 namespace Quadripartite
 

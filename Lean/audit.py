@@ -3,7 +3,7 @@ from pathlib import Path
 import re
 import sys
 
-expected = set("""capacityCut threeCosts sixCosts squareLower linkRemainder linkCombine largeLinkCut smallLinkCut transport attainable repair realize decompose_of_load decompose_of_repair capSlack""".split())
+expected = set("""capacityCut threeCosts sixCosts squareLower linkRemainder linkCombine largeLinkCut smallLinkCut transport attainable repair realize decompose_of_load decompose_of_repair capSlack columnDeficit averageDeficit rowFloor insertionCut""".split())
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 log = Path(sys.argv[1]).read_text(encoding="utf-8")
 seen = set()

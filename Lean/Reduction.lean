@@ -7,7 +7,8 @@ public import Mathlib.Data.Fintype.Prod
 public import Mathlib.Data.Fintype.Sets
 
 namespace Quadripartite
-public noncomputable section
+@[expose] public section
+noncomputable section
 open Classical Finset
 
 variable {n : Nat} (G : Graph n)
@@ -44,5 +45,6 @@ theorem decompose_of_repair (K : Set (G.Edge → ℝ)) (hk : IsCompact K)
   exact decompose_of_load G w hw.1 eq
 
 #print axioms decompose_of_repair
+end
 end
 end Quadripartite

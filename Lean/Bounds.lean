@@ -42,4 +42,42 @@ theorem capSlack (D m b L : R) (hd : 900 ≤ D)
   grind
 
 #print axioms capSlack
+
+
+-- In the following inequalities H is in thousandths and the
+-- unnormalised integral is in millionths.
+theorem columnDeficit (H loss : R)
+    (piece : (H ≤ 10 ∧ loss ≤ 180000+2000*H) ∨
+      (10 ≤ H ∧ (loss ≤ 200000 ∨
+        3*loss ≤ 600000+(1500-65*H)*(H-10)))) :
+    loss ≤ 220*(900+H) := by
+  have sq := OrderedRing.sq_nonneg (a := 130*H-1490)
+  grind
+
+theorem averageDeficit (H loss : R)
+    (piece : (0 ≤ H ∧ H ≤ 25 ∧ loss ≤ 180000+785*H) ∨
+      (25 ≤ H ∧ loss ≤ 200000)) :
+    loss ≤ 218*(900+H) := by grind
+
+theorem rowFloor (H I : R)
+    (first : 720000 ≤ I)
+    (second : 20 ≤ H → 720000+950*(H-20) ≤ I) :
+    782*(900+H) ≤ I := by grind
+
+-- L(.56) exceeds .453, already sufficient with two insertions
+-- of .64 * .78 / .90. This avoids a square root.
+theorem insertionCut (x y : R) (hx : 0 ≤ x) (h : x ≤ y) (hy : y ≤ 1000) :
+    453*(x+y-1000) ≤ x*(y-440) := by
+  by_cases h₁ : 453 ≤ x
+  · have := OrderedRing.mul_nonneg (show 0 ≤ x-453 by grind) (show 0 ≤ y-x by grind)
+    have := OrderedRing.sq_nonneg (a := x-673)
+    grind
+  · have := OrderedRing.mul_nonneg (show 0 ≤ 453-x by grind) (show 0 ≤ 1000-y by grind)
+
+    grind
+
+#print axioms columnDeficit
+#print axioms averageDeficit
+#print axioms rowFloor
+#print axioms insertionCut
 end Quadripartite

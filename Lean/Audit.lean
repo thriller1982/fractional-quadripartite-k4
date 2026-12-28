@@ -25,3 +25,7 @@ import Repair
 #print axioms Quadripartite.decompose_of_repair
 
 #print axioms Quadripartite.capSlack
+#print axioms Quadripartite.columnDeficit
+#print axioms Quadripartite.averageDeficit
+#print axioms Quadripartite.rowFloor
+#print axioms Quadripartite.insertionCut
