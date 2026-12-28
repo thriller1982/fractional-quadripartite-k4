@@ -1,4 +1,5 @@
 module
+import Insertion
 import Bounds
 import Reduction
 import Quadripartite
@@ -29,3 +30,10 @@ import Repair
 #print axioms Quadripartite.averageDeficit
 #print axioms Quadripartite.rowFloor
 #print axioms Quadripartite.insertionCut
+
+#print axioms Quadripartite.transportWeighted
+#print axioms Quadripartite.rectangleRows
+#print axioms Quadripartite.insertBound
+#print axioms Quadripartite.regularInsertion
+#print axioms Quadripartite.weightedInsertion
+#print axioms Quadripartite.incidentTransport

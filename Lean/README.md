@@ -30,3 +30,8 @@ weighted degree bounds and compatible insertions, is not yet verified.
 Bounds proves the scalar cap inequality in Section 2. Reduction converts
 incidence loads to a decomposition and states the remaining coupling
 hypothesis explicitly in decompose_of_repair.
+
+Insertion proves the weighted rectangular transport criterion, the
+Section 2 cut implication given the required density estimates, the
+weighted link estimate of Section 3, and a rational 453/1000 insertion
+bound for the 560/1000 marginal hypothesis in Section 4.
