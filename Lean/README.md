@@ -1,11 +1,25 @@
-# Lean verification in progress
+# Lean proof of the 9/10 bound
 
-This branch contains proof components for the quadripartite preprint. The
-full 9/10 theorem is still open in this formalization. A successful job
-checks the declarations in Audit.lean only.
+[Main.lean](Main.lean) proves the main theorem of the
+[quadripartite preprint](../paper.pdf) in Lean 4.37.0.
 
-Use Lean 4.37.0 with the pinned Mathlib commit in lake-manifest.json.
-From this directory run
+For every part size $n$, suppose each vertex has the same degree into
+each of the other three parts and this degree is at least $9n/10$.
+The degree may vary between vertices. There is a nonnegative real weight
+on each transversal four-clique such that the weights through every edge
+sum to one.
+
+- [Quadripartite.fractionalK4](Main.lean) states the result directly for a
+  weight function on all transversal tuples. It proves that nonzero
+  weights occur only on cliques.
+- [Quadripartite.nineTenths](Main.lean) proves the original
+  [Target ℝ](Quadripartite.lean), with a finite list of weighted cliques.
+  Both formulations include the empty graph.
+
+## Verification
+
+From this directory, with the toolchain specified in [lean-toolchain](lean-toolchain)
+and the pinned dependencies in [lake-manifest.json](lake-manifest.json), run
 
 ```sh
 lake exe cache get
@@ -14,39 +28,35 @@ lake env lean -DwarningAsError=true Audit.lean > audit.log
 python3 audit.py audit.log
 ```
 
-- Quadripartite defines the graph and the goal. It proves the final
-  arithmetic of the first cut criterion and both cost summations.
-- Link proves the scalar implication from the two rectangle estimates
-  of Section 3, with masses expressed in thousandths.
-- Capacity proves the real capacitated transportation criterion by
-  minimizing squared row and column errors on the capacity box.
-- Separation and Repair show how a family of corrections by pair
-  couplings suffices to recover exact loads. This avoids choosing dual
-  vertex potentials.
+[GitHub Actions](../.github/workflows/lean.yml) builds the project and
+checks [the axiom reports](Audit.lean) for both theorem statements and
+the supporting results. The allowed dependencies are `propext`,
+`Classical.choice` and `Quot.sound`.
 
-The graph-dependent construction of the corrections, including the
-weighted degree bounds and compatible insertions, is not yet verified.
+## Proof guide
 
-Bounds proves the scalar cap inequality in Section 2. Reduction converts
-incidence loads to a decomposition and states the remaining coupling
-hypothesis explicitly in decompose_of_repair.
+The formal proof uses compact convex separation to combine insertions.
+This replaces the minimum-cost dual potentials in the written argument.
+The result concerns the stated upper bound. It does not determine the
+exact threshold or certify every intermediate claim in the PDF.
 
-Insertion proves the weighted rectangular transport criterion, the
-Section 2 cut implication given the required density estimates, the
-weighted link estimate of Section 3, and a rational 453/1000 insertion
-bound for the 560/1000 marginal hypothesis in Section 4.
+1. [Capacity](Capacity.lean), [Link](Link.lean), [Bounds](Bounds.lean)
+   and [Insertion](Insertion.lean) establish the finite transportation
+   and link estimates.
+2. [Estimates](Estimates.lean) and [Rectangle](Rectangle.lean) prove
+   the capacity conditions for the contracted graph.
+3. [Projection](Projection.lean), [Triangle](Triangle.lean) and
+   [Density](Density.lean) construct a triangle measure with all three
+   prescribed pair projections.
+4. [Blocks](Blocks.lean) and [Quad](Quad.lean) expand that measure
+   back to four parts. [Rotate](Rotate.lean) handles all six choices
+   of the contracted pair.
+5. [Six](Six.lean) combines the insertions using the general assembly
+   theorem in [Gluing](Gluing.lean), based on [Separation](Separation.lean)
+   and [Repair](Repair.lean). [Main](Main.lean) specializes the result
+   to the graph in [Quadripartite](Quadripartite.lean).
 
-Gluing proves the exact decomposition conditional on SixInsertions.
-The auxiliary matrices have prescribed sums along rows and columns.
-Marginals checks that the extra swapped-row condition makes them symmetric.
-The implication from DenseBalanced to SixInsertions is still missing.
-
-Projection verifies insertion scaling, the projections onto the two
-remaining pairs, and explicit rational shares for the three links.
-Marginals also derives the required edge sums and a uniform bound on
-individual clique weights from the prescribed vertex masses. The
-construction of those measures under the degree hypothesis remains open.
-
-Triangle and Density prove the tripartite measure theorem from Section 4.
-The proof combines three insertions by compact convex separation. The
-result triangleMeasure checks all three pair marginals simultaneously.
+The alternative edge-indexed reductions in [Reduction](Reduction.lean),
+[Gluing](Gluing.lean) and [Marginals](Marginals.lean) are also checked.
+The final proof uses all vertex pairs, assigning zero target mass to
+nonedges.

@@ -4,6 +4,13 @@ import Marginals
 import Projection
 import Triangle
 import Density
+import Estimates
+import Rectangle
+import Blocks
+import Quad
+import Rotate
+import Six
+import Main
 import Insertion
 import Bounds
 import Reduction
@@ -65,3 +72,31 @@ import Repair
 #print axioms Quadripartite.regularExtension
 #print axioms Quadripartite.weightedExtension
 #print axioms Quadripartite.triangleMeasure
+
+#print axioms Quadripartite.limitSlack
+#print axioms Quadripartite.rowScalar
+#print axioms Quadripartite.columnScalar
+#print axioms Quadripartite.capPoint
+#print axioms Quadripartite.capRow
+#print axioms Quadripartite.capColumn
+
+#print axioms Quadripartite.capRectangle
+#print axioms Quadripartite.capAverage
+#print axioms Quadripartite.capRegular
+
+#print axioms Quadripartite.Across.special
+#print axioms Quadripartite.bridgePair
+#print axioms Quadripartite.oppositeMass
+
+#print axioms Quadripartite.contractFour
+
+#print axioms Quadripartite.sixProjections
+#print axioms Quadripartite.oneInsertion
+
+#print axioms Quadripartite.jointSystem
+
+#print axioms Quadripartite.edgeDegree
+#print axioms Quadripartite.denseSystem
+#print axioms Quadripartite.tupleDecomposition
+#print axioms Quadripartite.nineTenths
+#print axioms Quadripartite.fractionalK4
