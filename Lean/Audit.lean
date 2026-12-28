@@ -1,4 +1,6 @@
 module
+import Gluing
+import Marginals
 import Insertion
 import Bounds
 import Reduction
@@ -37,3 +39,10 @@ import Repair
 #print axioms Quadripartite.regularInsertion
 #print axioms Quadripartite.weightedInsertion
 #print axioms Quadripartite.incidentTransport
+
+#print axioms Quadripartite.glue
+#print axioms Quadripartite.assemble
+#print axioms Quadripartite.allowance_total
+#print axioms Quadripartite.decomposition_of_six
+
+#print axioms Quadripartite.coupling_symmetry

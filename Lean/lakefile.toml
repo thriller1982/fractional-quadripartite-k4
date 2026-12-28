@@ -1,6 +1,6 @@
 name = "fractional-quadripartite-cliques"
 version = "0.1.0"
-defaultTargets = ["Quadripartite", "Capacity", "Link", "Separation", "Repair", "Reduction", "Bounds", "Insertion"]
+defaultTargets = ["Quadripartite", "Capacity", "Link", "Separation", "Repair", "Reduction", "Bounds", "Insertion", "Gluing", "Marginals"]
 
 [[require]]
 name = "mathlib"
@@ -30,3 +30,9 @@ name = "Bounds"
 
 [[lean_lib]]
 name = "Insertion"
+
+[[lean_lib]]
+name = "Gluing"
+
+[[lean_lib]]
+name = "Marginals"

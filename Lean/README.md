@@ -35,3 +35,8 @@ Insertion proves the weighted rectangular transport criterion, the
 Section 2 cut implication given the required density estimates, the
 weighted link estimate of Section 3, and a rational 453/1000 insertion
 bound for the 560/1000 marginal hypothesis in Section 4.
+
+Gluing proves the exact decomposition conditional on SixInsertions.
+The auxiliary matrices have prescribed sums along rows and columns.
+Marginals checks that the extra swapped-row condition makes them symmetric.
+The implication from DenseBalanced to SixInsertions is still missing.
