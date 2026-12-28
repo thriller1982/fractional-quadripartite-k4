@@ -1,6 +1,7 @@
 module
 import Gluing
 import Marginals
+import Projection
 import Insertion
 import Bounds
 import Reduction
@@ -46,3 +47,7 @@ import Repair
 #print axioms Quadripartite.decomposition_of_six
 
 #print axioms Quadripartite.coupling_symmetry
+
+#print axioms Quadripartite.projectLink
+#print axioms Quadripartite.shrinkLink
+#print axioms Quadripartite.shareBounds

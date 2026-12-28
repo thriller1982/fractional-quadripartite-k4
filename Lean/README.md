@@ -40,3 +40,6 @@ Gluing proves the exact decomposition conditional on SixInsertions.
 The auxiliary matrices have prescribed sums along rows and columns.
 Marginals checks that the extra swapped-row condition makes them symmetric.
 The implication from DenseBalanced to SixInsertions is still missing.
+
+Projection verifies insertion scaling, the projections onto the two
+remaining pairs, and explicit rational shares for the three links.
