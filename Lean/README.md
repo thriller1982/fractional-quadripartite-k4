@@ -43,3 +43,6 @@ The implication from DenseBalanced to SixInsertions is still missing.
 
 Projection verifies insertion scaling, the projections onto the two
 remaining pairs, and explicit rational shares for the three links.
+Marginals also derives the required edge sums and a uniform bound on
+individual clique weights from the prescribed vertex masses. The
+construction of those measures under the degree hypothesis remains open.

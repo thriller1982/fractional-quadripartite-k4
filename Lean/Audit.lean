@@ -51,3 +51,5 @@ import Repair
 #print axioms Quadripartite.projectLink
 #print axioms Quadripartite.shrinkLink
 #print axioms Quadripartite.shareBounds
+#print axioms Quadripartite.margins_of_vertices
+#print axioms Quadripartite.six_of_vertex_masses
